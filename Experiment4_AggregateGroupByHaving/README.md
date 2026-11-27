@@ -38,218 +38,203 @@ HAVING condition;
 
 **Question 1**
 --
--- <img width="1260" height="532" alt="image" src="https://github.com/user-attachments/assets/82770a92-9437-457b-8f2a-35836cb8fb6a" />
+-- <img width="1185" height="581" alt="image" src="https://github.com/user-attachments/assets/a1603a32-5d3a-4fa4-8867-ebb27a7c3391" />
+
 
 
 ```sql
 --
-SELECT name, city
-FROM customer
-WHERE city IN (
-    SELECT city 
-    FROM customer 
-    WHERE id IN (3, 7)
-);
+select DoctorID,COUNT(AppointmentID) as TotalAppointments
+from Appointments
+group by DoctorID;
 ```
 
 **Output:**
 
-<img width="1285" height="547" alt="image" src="https://github.com/user-attachments/assets/a6b170ec-187f-4a7f-843b-868d76ee5451" />
+<img width="832" height="717" alt="image" src="https://github.com/user-attachments/assets/6f326820-0b68-493b-b049-729aa71ac338" />
+
 
 
 **Question 2**
 ---
--- <img width="1271" height="682" alt="image" src="https://github.com/user-attachments/assets/5a76692c-888b-414b-9933-3f4299806b34" />
+-- <img width="1117" height="602" alt="image" src="https://github.com/user-attachments/assets/63d997c4-9700-46a8-8dc3-a2582a630905" />
 
 
 ```sql
 --
-SELECT *
-FROM Employee
-WHERE age < (
-    SELECT AVG(age)
-    FROM Employee
-    WHERE income > 250000
-);
+select Frequency,count(PrescriptionID) as TotalPrescriptions
+from Prescriptions
+group by Frequency
+order by Frequency asc;
 ```
 
 **Output:**
 
-<img width="1277" height="615" alt="image" src="https://github.com/user-attachments/assets/3b21284a-f4ee-4ceb-8d14-efcfcfba2de8" />
+<img width="962" height="607" alt="image" src="https://github.com/user-attachments/assets/4c6e9679-26f6-497a-84bf-232121b2f028" />
+
 
 
 **Question 3**
 ---
--- <img width="1277" height="686" alt="image" src="https://github.com/user-attachments/assets/92911ea1-92e1-495d-83cc-5d3f478920a3" />
+-- <img width="1080" height="590" alt="image" src="https://github.com/user-attachments/assets/fd522135-e34e-4487-acbd-69557529ca3a" />
+
 
 
 ```sql
 --
-SELECT student_name, grade
-FROM GRADES g
-WHERE grade = (
-    SELECT MIN(grade)
-    FROM GRADES
-    WHERE subject = g.subject
-);
+select strftime("%Y" , ValidityPeriod) as ValidityYear,count(PatientID) as TotalPatients
+from insurance 
+group by ValidityYear
+order by ValidityYear;
 ```
 
 **Output:**
 
-<img width="1265" height="432" alt="image" src="https://github.com/user-attachments/assets/1e5ff30f-d8e5-4941-a8a4-b1643ad1a30b" />
+<img width="1087" height="480" alt="image" src="https://github.com/user-attachments/assets/141b605f-d411-4107-b55c-c56c75a1d029" />
+
 
 
 **Question 4**
 ---
--- <img width="1255" height="842" alt="image" src="https://github.com/user-attachments/assets/e23952b1-0dfa-48b0-887c-d736029b02eb" />
+-- <img width="987" height="501" alt="image" src="https://github.com/user-attachments/assets/ba853eb2-1edd-41f2-9c14-7f64c0583480" />
+
 
 
 ```sql
 --
-SELECT * 
-FROM CUSTOMERS 
-WHERE SALARY > 1500;
+select name,email,length(email) as min_email_length
+from customer 
+order by length(email) asc
+limit 1;
 ```
 
 **Output:**
 
-<img width="1285" height="700" alt="image" src="https://github.com/user-attachments/assets/1055dff8-88ed-4432-a09e-ab091765467c" />
+<img width="1197" height="397" alt="image" src="https://github.com/user-attachments/assets/9e3fbc92-9ed4-4a20-9f82-f151ace8f3e4" />
+
 
 
 **Question 5**
 ---
--- <img width="1261" height="432" alt="image" src="https://github.com/user-attachments/assets/8e331355-1b98-47a5-bd96-e073ac3ee42e" />
+-- <img width="987" height="502" alt="image" src="https://github.com/user-attachments/assets/da9f483b-8d95-4b87-aba8-91e0a0fe724b" />
+
 
 
 ```sql
 --
-SELECT *
-FROM GRADES g
-WHERE grade = (
-    SELECT MIN(grade)
-    FROM GRADES
-    WHERE subject = g.subject
-);
+select count(*) as COUNT
+from customer where city='Noida';
 
 ```
 
 **Output:**
 
-<img width="1285" height="700" alt="image" src="https://github.com/user-attachments/assets/ea47b8fc-4c36-4e1c-9e77-59ad8dda1e47" />
+<img width="877" height="395" alt="image" src="https://github.com/user-attachments/assets/d5d8ced0-344a-445c-abc6-df91d4e6227c" />
+
 
 
 **Question 6**
 ---
--- <img width="1252" height="586" alt="image" src="https://github.com/user-attachments/assets/7cbf1d99-a85f-4031-83b3-ee236592f5b5" />
+-- <img width="1117" height="506" alt="image" src="https://github.com/user-attachments/assets/78c6af53-ff75-4962-b114-b95913f65cd6" />
+
 
 
 ```sql
 --
-SELECT id, name, city, email, phone
-FROM customer
-WHERE city <> (
-    SELECT city
-    FROM customer
-    ORDER BY id DESC
-    LIMIT 1
-);
+select count(*) as COUNT
+from(
+select age
+from employee
+group by age
+having count(age)>=1
+)
+as duplicate_ages;
 ```
 
 **Output:**
 
-<img width="1281" height="582" alt="image" src="https://github.com/user-attachments/assets/addd5c1e-882d-45ed-9f0b-7aa5e7bbdbb4" />
+<img width="671" height="401" alt="image" src="https://github.com/user-attachments/assets/e160e24e-a33f-46e8-a4cb-c5ee9afd3724" />
+
 
 
 **Question 7**
 ---
--- <img width="1262" height="762" alt="image" src="https://github.com/user-attachments/assets/4bb3a8b5-c5fb-4c52-8d26-caa8586f9250" />
+-- <img width="1142" height="537" alt="image" src="https://github.com/user-attachments/assets/44d1fa95-f9df-48cd-a847-553890b25b74" />
+
 
 
 ```sql
 --
-SELECT o.ord_no AS ord_no,
-       o.purch_amt,
-       o.ord_date AS ord_date,
-       o.customer_id,
-       o.salesman_id
-FROM orders o
-JOIN salesman s
-ON o.salesman_id = s.salesman_id
-WHERE s.name = 'Paul Adam';
+select count(*) as COUNT
+from customer 
+where city !='Noida';
 ```
 
 **Output:**
 
-<img width="1285" height="475" alt="image" src="https://github.com/user-attachments/assets/636d1ab1-93b4-45ca-a5d7-9761490f804c" />
+<img width="1186" height="420" alt="image" src="https://github.com/user-attachments/assets/dae46d8c-bfd0-45e5-9251-785cfa4c5ec2" />
+
 
 
 **Question 8**
 ---
--- <img width="1267" height="696" alt="image" src="https://github.com/user-attachments/assets/694a3ea6-7b37-4dc6-a9fd-a0a71304f9d2" />
+-- <img width="1257" height="522" alt="image" src="https://github.com/user-attachments/assets/97cfee10-4cbd-4c27-b916-f994629e391d" />
+
 
 
 ```sql
 --
-SELECT commission
-FROM salesman
-WHERE salesman_id IN (
-    SELECT salesman_id 
-    FROM customer 
-    WHERE city = 'Paris'
-);
+select jdate,SUM(workhour)
+from employee1
+group by jdate
+having sum(workhour)>40;
 
 ```
 
 **Output:**
 
-<img width="920" height="415" alt="image" src="https://github.com/user-attachments/assets/7c33247c-9a35-4f5b-999d-242afd22ae1e" />
+<img width="887" height="482" alt="image" src="https://github.com/user-attachments/assets/38bf67f9-7dfe-45ff-bda2-46092b006585" />
+
 
 
 **Question 9**
 ---
--- <img width="1251" height="727" alt="image" src="https://github.com/user-attachments/assets/464cd5b4-eaf2-4b76-afe0-1bdc12b53844" />
+-- <img width="1232" height="537" alt="image" src="https://github.com/user-attachments/assets/a45b39ef-b8f5-4271-bb44-8d2bc2c47a6b" />
+
 
 
 ```sql
 --
-SELECT s.salesman_id, s.name
-FROM salesman s
-JOIN customer c ON s.salesman_id = c.salesman_id
-GROUP BY s.salesman_id, s.name
-HAVING COUNT(c.customer_id) > 1;
+select category_id,sum(price * category_id) as Revenue
+from products
+group by category_id 
+having sum(price * category_id)>25;
 ```
 
 **Output:**
 
-<img width="1047" height="560" alt="image" src="https://github.com/user-attachments/assets/6432ad71-de56-42d9-aff3-588521182524" />
+<img width="732" height="522" alt="image" src="https://github.com/user-attachments/assets/e94c490a-3913-446a-9627-a97dff883071" />
+
 
 
 **Question 10**
 ---
--- <img width="1215" height="632" alt="image" src="https://github.com/user-attachments/assets/ae6cb5a8-1d39-46d2-9a60-6ca567876631" />
+-- <img width="1187" height="462" alt="image" src="https://github.com/user-attachments/assets/70fb4e31-3846-4996-b6af-17b04622f3b7" />
+
 
 
 ```sql
 --
-SELECT 
-    ord_no, 
-    purch_amt, 
-    ord_date, 
-    customer_id, 
-    salesman_id
-FROM 
-    ORDERS
-WHERE 
-    purch_amt > (
-        SELECT AVG(purch_amt) 
-        FROM ORDERS 
-        WHERE ord_date = '2012-10-10'
-    );
+select ((age/5) * 5) as age_group,MIN(salary)
+from customer1
+group by age_group
+having MIN(salary)<2000;
 ```
 
 **Output:**
 
-<img width="1277" height="540" alt="image" src="https://github.com/user-attachments/assets/04ccaa2b-1db9-4d69-a422-a74e8ffe0297" />
+<img width="1055" height="427" alt="image" src="https://github.com/user-attachments/assets/30f63a3a-f1a0-4be8-b085-655809521bd3" />
+
 
 
 
