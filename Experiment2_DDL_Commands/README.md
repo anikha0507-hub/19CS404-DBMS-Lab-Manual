@@ -288,6 +288,8 @@ Stock integer check(Stock>=0)
 
 <img width="1227" height="355" alt="image" src="https://github.com/user-attachments/assets/2e9b1996-c7a7-46fe-aef7-1ca6505c2d84" />
 
+<img width="1912" height="461" alt="image" src="https://github.com/user-attachments/assets/6a04a3f3-18b4-4ed7-adc2-24a3f7a2b5e4" />
+
 
 
 ## RESULT
