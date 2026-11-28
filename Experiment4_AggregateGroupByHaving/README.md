@@ -235,6 +235,7 @@ having MIN(salary)<2000;
 
 <img width="1055" height="427" alt="image" src="https://github.com/user-attachments/assets/30f63a3a-f1a0-4be8-b085-655809521bd3" />
 
+<img width="1917" height="482" alt="image" src="https://github.com/user-attachments/assets/edfaf076-7025-4608-8e3d-b9186e6b5b03" />
 
 
 
