@@ -209,5 +209,8 @@ where AGENT_CODE in('A003','A008');
 <img width="1027" height="852" alt="image" src="https://github.com/user-attachments/assets/c5bee62a-e278-439b-b1a7-a0b837848e28" />
 
 
+<img width="1917" height="577" alt="image" src="https://github.com/user-attachments/assets/dd14beae-ed1f-4226-93a4-2abd3cd31112" />
+
+
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
